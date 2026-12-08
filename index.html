@@ -46,12 +46,15 @@ section,button,nav button {border-radius:6px}
 .opts button:enabled:hover {background:#F1ECF7;border-color:#512480}
 nav {gap:8px}
 @media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:16px}header div{padding:16px}}
+#language {margin:12px 5% 12px 0; flex-shrink:0; background:white; color:#512480; font-size:18px}
+:lang(hi) h1, :lang(hi) h2 {line-height:1.4}
+html[lang="hi"] button {line-height:1.5}
 </style>
 </head>
 <body>
-<main><header><div><small>SPJIMR &nbsp; / &nbsp; MODULE 4</small><h1>Loans and debt</h1></div></header><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
+<main><header><div><small>SPJIMR &nbsp; / &nbsp; MODULE 4</small><h1>Loans and debt</h1></div><button id="language" lang="hi" onclick="switchLanguage()">हिन्दी</button></header><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
 <script>
-const Q=[
+const englishQuestions=[
   [
     "You offer gold or a house as security. What kind of loan is this?",
     [
@@ -185,6 +188,143 @@ const Q=[
     "MUDRA Tarun Plus offers up to ₹20 lakh to eligible borrowers who have repaid a Tarun loan."
   ]
 ];
+const hindiQuestions = [
+  [
+    "सोना या घर गिरवी रखकर लिया गया लोन किस तरह का होता है?",
+    [
+      "सुरक्षित लोन",
+      "बिना गिरवी का लोन",
+      "बिना ब्याज का लोन",
+      "सब्सिडी"
+    ],
+    "अगर आप लोन नहीं चुका पाते, तो कर्ज़ देने वाला गिरवी रखा सोना या घर ले सकता है।"
+  ],
+  [
+    "₹5 लाख का लोन 10% सालाना ब्याज पर 5 साल के लिए लिया। कुल ब्याज लगभग कितना होगा?",
+    [
+      "₹50,000",
+      "₹2.5 लाख",
+      "₹1.37 लाख",
+      "₹5 लाख"
+    ],
+    "कुल भुगतान ₹6,37,411 है। इसमें से ₹5 लाख घटाएँ तो ब्याज ₹1,37,411 है।"
+  ],
+  [
+    "उसी लोन को चुकाने के लिए ज़्यादा समय लें तो क्या होगा?",
+    [
+      "बड़ी किस्त, कम ब्याज",
+      "छोटी किस्त, कुल ब्याज ज़्यादा",
+      "कोई बदलाव नहीं",
+      "छोटी किस्त, कम ब्याज"
+    ],
+    "हर महीने कम देना होगा, लेकिन ज़्यादा महीनों तक ब्याज देना पड़ेगा।"
+  ],
+  [
+    "लोन की सालाना लागत (APR) में क्या शामिल है?",
+    [
+      "सिर्फ़ ब्याज",
+      "सिर्फ़ जुर्माना",
+      "सिर्फ़ प्रोसेसिंग फीस",
+      "ब्याज और लोन के शुल्क"
+    ],
+    "APR में ब्याज के साथ लोन लेने के शुल्क भी जुड़ते हैं।"
+  ],
+  [
+    "भारत में क्रेडिट स्कोर आम तौर पर किस सीमा में होता है?",
+    [
+      "0 से 100",
+      "100 से 500",
+      "300 से 900",
+      "500 से 1,000"
+    ],
+    "क्रेडिट स्कोर आम तौर पर 300 से 900 तक होता है। ज़्यादा स्कोर से लोन मिलने में मदद मिल सकती है।"
+  ],
+  [
+    "इनमें से किससे क्रेडिट स्कोर को सबसे ज़्यादा नुकसान होता है?",
+    [
+      "समय पर किस्त न देना",
+      "अपना स्कोर देखना",
+      "जल्दी लोन चुकाना",
+      "बचत खाता रखना"
+    ],
+    "बैंक समय पर किस्त न मिलने की जानकारी क्रेडिट ब्यूरो को देता है।"
+  ],
+  [
+    "लोन की ज़रूरी बातों का कागज़ (KFS) आपको कब मिलना चाहिए?",
+    [
+      "पहली किस्त के बाद",
+      "पूरा लोन चुकाने पर",
+      "सिर्फ़ माँगने पर",
+      "हस्ताक्षर करने से पहले"
+    ],
+    "हस्ताक्षर से पहले शर्तें और सभी शुल्क पढ़ लें।"
+  ],
+  [
+    "लोन ऐप आपके फ़ोन के नंबर और फ़ोटो देखना चाहता है। आप क्या करेंगे?",
+    [
+      "इजाज़त देंगे",
+      "ऐप इस्तेमाल नहीं करेंगे",
+      "सिर्फ़ फ़ोटो की इजाज़त देंगे",
+      "पहले फीस देंगे"
+    ],
+    "फ़ोन में सेव किए गए नंबर और फ़ोटो माँगना खतरे का संकेत है।"
+  ],
+  [
+    "हर महीने 5% साधारण ब्याज हो तो एक साल का ब्याज कितना होगा?",
+    [
+      "5%",
+      "12%",
+      "60%",
+      "500%"
+    ],
+    "5% को 12 महीनों से गुणा करें। एक साल का साधारण ब्याज 60% है।"
+  ],
+  [
+    "बैंक ने 2026 में आपके अपने घर के लिए बदलती ब्याज दर वाला लोन मंज़ूर किया। जल्दी चुकाने पर कितनी फीस लगेगी?",
+    [
+      "2%",
+      "1%",
+      "छह किस्तें",
+      "कोई फीस नहीं"
+    ],
+    "अपने घर के लिए इस तरह के लोन को जल्दी चुकाने पर बैंक फीस नहीं ले सकता।"
+  ],
+  [
+    "क्रेडिट कार्ड का सिर्फ़ न्यूनतम भुगतान करने पर क्या होता है?",
+    [
+      "बाकी रकम पर ऊँचा ब्याज लगता है",
+      "पूरा कर्ज़ खत्म हो जाता है",
+      "स्कोर बहुत बढ़ जाता है",
+      "कोई खर्च नहीं होता"
+    ],
+    "जो रकम बाकी है, उस पर ब्याज लगता रहता है।"
+  ],
+  [
+    "किस योजना में छोटे कारोबार के लिए ₹20 लाख तक का लोन मिल सकता है?",
+    [
+      "पीपीएफ (PPF)",
+      "मुद्रा (MUDRA)",
+      "एससीएसएस (SCSS)",
+      "डीआईसीजीसी (DICGC)"
+    ],
+    "मुद्रा की तरुण प्लस श्रेणी में पात्र लोग ₹20 लाख तक ले सकते हैं। इसके लिए पिछला तरुण लोन पूरा चुकाना ज़रूरी है।"
+  ]
+].map(([question, choices, explanation], index) =>
+  [question, choices, englishQuestions[index][2], explanation]
+);
+let Q = englishQuestions;
+function switchLanguage() {
+  const hindi = Q === englishQuestions;
+  Q = hindi ? hindiQuestions : englishQuestions;
+  document.documentElement.lang = hindi ? 'hi' : 'en';
+  document.title = hindi ? 'लोन और कर्ज़ की प्रश्नोत्तरी' : 'Loan quiz • Module 4';
+  document.querySelector('h1').textContent = hindi ? 'लोन और कर्ज़' : 'Loans and debt';
+  document.querySelector('small').textContent = hindi ? 'SPJIMR / मॉड्यूल 4' : 'SPJIMR / MODULE 4';
+  const button = document.getElementById('language');
+  button.lang = hindi ? 'en' : 'hi';
+  button.textContent = hindi ? 'English' : 'हिन्दी';
+  show(mode);
+}
 const letters="ABCD",panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
 let pos=0,answers=Array(12).fill(-1),mode=0;
 const btn=(t,action,c='')=>'<button class="'+c+'" onclick="'+action+'">'+t+'</button>';
@@ -192,12 +332,22 @@ function score(){return Q.filter((q,i)=>q[2]===answers[i]).length}
 function reset(){answers.fill(-1);pos=0;show(0)}
 function pick(j){if(answers[pos]===-1){answers[pos]=j;show(0)}}
 function jump(n){pos=n;show(0)}
-function show(m){mode=m;tabs.innerHTML=['Quiz','Study guide','Review answers'].map((x,i)=>btn(x,'show('+i+')',i===m?'active':'')).join('')+btn('Reset','if(confirm(\'Clear your score and start again?\'))reset()');
+function show(m) {
+  if (Q === hindiQuestions) showHindi(m);
+  else showEnglish(m);
+}
+function showEnglish(m){mode=m;tabs.innerHTML=['Quiz','Study guide','Review answers'].map((x,i)=>btn(x,'show('+i+')',i===m?'active':'')).join('')+btn('Reset','if(confirm(\'Clear your score and start again?\'))reset()');
 let count=answers.filter(x=>x>=0).length;
 if(m===0){let [t,opts,key,why]=Q[pos],a=answers[pos],done=a>=0;
 panel.innerHTML='<div class="row spread"><strong>Question '+(pos+1)+' of 12</strong><span>'+score()+' correct out of '+count+' tried</span></div><progress max="12" value="'+count+'"></progress><h2>'+t+'</h2><div class="opts">'+opts.map((v,i)=>'<button '+(done?'disabled':'')+' class="'+(done&&i===key?'ok':i===a?'bad':'')+'" onclick="pick('+i+')"><b>'+letters[i]+'</b>'+v+(done&&i===key?' ✓':i===a?' ✗':'')+'</button>').join('')+'</div><div class="row spread">'+(pos?btn('Back','jump('+(pos-1)+')','mini'):'')+(done?'<strong class="accent">'+(a===key?'Correct!':'The answer is '+letters[key]+'.')+'</strong>':'<span class="muted">Vote together, then choose A, B, C or D.</span>')+(done?btn(pos===11?'See results':'Next question',pos===11?'show(2)':'jump('+(pos+1)+')','primary'):'')+'</div>'+(done?'<p>'+why+'</p>':'')}
 if(m===1)panel.innerHTML='<h2>Before you borrow</h2>'+[['Can I afford it?','Take monthly costs and savings away from your income. Suresh has ₹45,000 − ₹35,000 − ₹3,000 = ₹7,000 left for all EMIs.'],['What could I lose?','With a secured loan, the lender can take the item you offered as security. If you sign as guarantor, you may have to pay someone else’s loan.'],['How much will I pay?','An EMI is a monthly payment. More months can mean a smaller EMI and more interest in all. Compare the yearly cost, called APR, and all fees in the Key Facts Statement before signing.'],['How do I protect my credit?','Pay on time. Avoid paying only the minimum on your card. Talk to the lender before you miss a payment.'],['Is the app safe?','Check the lender. Avoid apps that ask for contacts or photos. Never share an OTP. Call 1930 immediately if you lose money to fraud.']].map(x=>'<article><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join('')+btn('Go to the quiz','show(0)','primary');
 if(m===2)panel.innerHTML='<h2>'+score()+' correct out of 12</h2><p>'+count+' answered. '+(12-count)+' left.</p>'+btn('Try again','reset()','primary')+' '+(count<12?btn('Continue quiz','jump('+answers.indexOf(-1)+')'):'')+Q.map(([t,o,k,w],i)=>'<article><strong>'+(i+1)+'. '+t+'</strong><p class="accent">'+(answers[i]<0?'Not tried':answers[i]===k?'Correct':'You chose '+letters[answers[i]])+'</p><b>'+letters[k]+'. '+o[k]+'</b><p>'+w+'</p></article>').join('');window.scrollTo(0,0)}
+function showHindi(m){mode=m;tabs.innerHTML=['क्विज़','दोहराएँ','उत्तर देखें'].map((x,i)=>btn(x,'show('+i+')',i===m?'active':'')).join('')+btn('फिर शुरू करें','if(confirm(\'अंक मिटाकर फिर से शुरू करें?\'))reset()');
+let count=answers.filter(x=>x>=0).length;
+if(m===0){let [t,opts,key,why]=Q[pos],a=answers[pos],done=a>=0;
+panel.innerHTML='<div class="row spread"><strong>सवाल '+(pos+1)+' / 12</strong><span>'+count+' में से '+score()+' सही</span></div><progress max="12" value="'+count+'"></progress><h2>'+t+'</h2><div class="opts">'+opts.map((v,i)=>'<button '+(done?'disabled':'')+' class="'+(done&&i===key?'ok':i===a?'bad':'')+'" onclick="pick('+i+')"><b>'+letters[i]+'</b>'+v+(done&&i===key?' ✓':i===a?' ✗':'')+'</button>').join('')+'</div><div class="row spread">'+(pos?btn('पीछे','jump('+(pos-1)+')','mini'):'')+(done?'<strong class="accent">'+(a===key?'बिल्कुल सही!':'सही उत्तर है '+letters[key]+'.')+'</strong>':'<span class="muted">मिलकर सोचें और A, B, C या D चुनें।</span>')+(done?btn(pos===11?'नतीजे देखें':'अगला सवाल',pos===11?'show(2)':'jump('+(pos+1)+')','primary'):'')+'</div>'+(done?'<p>'+why+'</p>':'')}
+if(m===1)panel.innerHTML='<h2>लोन लेने से पहले</h2>'+[['मैं कितनी किस्त दे सकता हूँ?',"हर महीने की आमदनी से खर्च और बचत घटाएँ। सुरेश के पास सभी किस्तों के लिए ₹45,000 − ₹35,000 − ₹3,000 = ₹7,000 बचते हैं।"],['मुझे क्या खोना पड़ सकता है?',"लोन न चुकाने पर गिरवी रखी चीज़ जा सकती है। गारंटर बनने पर किसी और का लोन आपको चुकाना पड़ सकता है।"],['मुझे कुल कितना देना होगा?',"EMI हर महीने की किस्त है। ज़्यादा समय लेने पर किस्त घट सकती है, पर कुल ब्याज बढ़ सकता है। हस्ताक्षर करने से पहले KFS में सालाना लागत (APR) और सभी शुल्क देखें।"],['क्रेडिट स्कोर कैसे ठीक रखें?',"समय पर किस्त दें। कार्ड का सिर्फ़ न्यूनतम भुगतान करने से बचें। किस्त भरने में दिक्कत हो तो तारीख से पहले बैंक से बात करें।"],['क्या ऐप सुरक्षित है?',"लोन देने वाली कंपनी की जाँच करें। फ़ोन के नंबर या फ़ोटो माँगने वाले ऐप से बचें। OTP कभी न बताएँ। धोखे से पैसे चले जाएँ तो तुरंत 1930 पर कॉल करें।"]].map(x=>'<article><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join('')+btn('क्विज़ पर जाएँ','show(0)','primary');
+if(m===2)panel.innerHTML='<h2>12 में से '+score()+' सही</h2><p>'+count+' सवालों के जवाब दिए। '+(12-count)+' बाकी हैं।</p>'+btn('फिर कोशिश करें','reset()','primary')+' '+(count<12?btn('आगे बढ़ें','jump('+answers.indexOf(-1)+')'):'')+Q.map(([t,o,k,w],i)=>'<article><strong>'+(i+1)+'. '+t+'</strong><p class="accent">'+(answers[i]<0?'जवाब नहीं दिया':answers[i]===k?'सही':'आपने चुना '+letters[answers[i]])+'</p><b>'+letters[k]+'. '+o[k]+'</b><p>'+w+'</p></article>').join('');window.scrollTo(0,0)}
 document.addEventListener('keydown',e=>{if(mode!==0||e.altKey||e.ctrlKey||e.metaKey)return;let i=letters.indexOf(e.key.toUpperCase());if(i>=0)pick(i);if(e.key==='ArrowRight'&&answers[pos]>=0)pos===11?show(2):jump(pos+1);if(e.key==='ArrowLeft'&&pos)jump(pos-1)});show(0)
 </script>
 </body>
