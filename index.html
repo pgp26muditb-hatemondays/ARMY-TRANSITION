@@ -3,32 +3,32 @@
 <style>
 *{box-sizing:border-box}
 
-body{margin:0;background:#fff8eb;color:#123934;font:clamp(18px,2vw,23px)/1.45 Arial,sans-serif}
+body{margin:0;background:#F1ECF7;color:#2B1745;font:clamp(18px,2vw,23px)/1.45 Arial,sans-serif}
 main{width:min(980px,95%);margin:2vh auto}
-header{background:#073f39;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;border-radius:18px}
+header{background:#512480;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;border-radius:18px}
 header div{padding:18px 4%}
-small{color:#ffc17b;font-weight:bold;letter-spacing:2px;font-size:15px}
+small{color:#FFBC80;font-weight:bold;letter-spacing:2px;font-size:15px}
 h1{font-size:clamp(24px,4vw,42px);margin:4px 0;line-height:1.1}
 img{width:26%;height:155px;object-fit:cover}
 nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
-button{cursor:pointer;padding:12px 18px;border:2px solid #b5cdc4;border-radius:12px;background:white;color:#073f39;font:inherit;font-weight:bold;min-height:50px}
-button:focus-visible,button:hover:enabled{outline:3px solid #d47936;outline-offset:2px}
-.primary,nav .active{color:white;background:#073f39;border-color:#073f39}
+button{cursor:pointer;padding:12px 18px;border:2px solid #D7C8E8;border-radius:12px;background:white;color:#512480;font:inherit;font-weight:bold;min-height:50px}
+button:focus-visible,button:hover:enabled{outline:3px solid #F58220;outline-offset:2px}
+.primary,nav .active{color:white;background:#512480;border-color:#512480}
 nav button,.mini{font-size:17px;padding:9px 14px}
-section{background:white;border-radius:16px;padding:clamp(16px,3vw,32px);box-shadow:0 4px 15px #073f3910}
+section{background:white;border-radius:16px;padding:clamp(16px,3vw,32px);box-shadow:0 4px 15px #51248010}
 h2{font-size:clamp(24px,3vw,36px);line-height:1.2;margin:16px 0 22px}
 h3{margin:12px 0 6px}
 p{margin:8px 0 15px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts button{text-align:left;display:flex;gap:14px;align-items:center;min-height:76px}
-.opts b,.accent{color:#aa4016}
+.opts b,.accent{color:#512480}
 .ok{background:#ddf6df;border-color:#20804c}
 .bad{background:#ffe9df;border-color:#b34219}
 .spread{justify-content:space-between}
-progress{width:100%;accent-color:#137261;height:14px}
+progress{width:100%;accent-color:#F58220;height:14px}
 article{padding:14px 0;border-bottom:1px solid #ceded7}
 button:disabled{cursor:default;opacity:1}
-.muted{font-size:17px;color:#41635b}
+.muted{font-size:17px;color:#534265}
 @media(max-width:650px){.opts{grid-template-columns:1fr}
 .opts button{min-height:56px}
 img{height:128px;width:29%}
@@ -37,10 +37,19 @@ nav button{font-size:15px;padding:7px 9px}
 small{font-size:12px}
 header div{padding:12px}
 }
+
+header {border-radius:0; border-bottom:7px solid #F58220}
+header div {padding:24px 5%}
+h2,h3 {color:#512480}
+section,button,nav button {border-radius:6px}
+.opts b {background:#F58220;color:#2B1745;min-width:42px;text-align:center;padding:6px;border-radius:50%}
+.opts button:enabled:hover {background:#F1ECF7;border-color:#512480}
+nav {gap:8px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:16px}header div{padding:16px}}
 </style>
 </head>
 <body>
-<main><header><div><small>MODULE 4 &nbsp; / &nbsp; PUNE</small><h1>Loans, credit and<br>debt management</h1></div><img src="./family.jpg" alt="A couple checking a loan offer"></header><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
+<main><header><div><small>SPJIMR &nbsp; / &nbsp; MODULE 4</small><h1>Loans and debt</h1></div></header><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
 <script>
 const Q=[
   [
