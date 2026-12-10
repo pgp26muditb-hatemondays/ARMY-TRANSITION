@@ -49,10 +49,11 @@ nav {gap:8px}
 #language {margin:12px 5% 12px 0; flex-shrink:0; background:white; color:#512480; font-size:18px}
 :lang(hi) h1, :lang(hi) h2 {line-height:1.4}
 html[lang="hi"] button {line-height:1.5}
+#module {font:inherit; color:#512480; max-width:100%; padding:8px; border:2px solid #D7C8E8; background:#fff}
 </style>
 </head>
 <body>
-<main><header><div><small>SPJIMR &nbsp; / &nbsp; MODULE 4</small><h1>Loans and debt</h1></div><button id="language" lang="hi" onclick="switchLanguage()">हिन्दी</button></header><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
+<main><header><div><small>SPJIMR &nbsp; / &nbsp; MODULE 4</small><h1>Loans and debt</h1></div><button id="language" lang="hi" onclick="switchLanguage()">हिन्दी</button></header><div class="row"><label id="moduleLabel" for="module">Choose a module</label><select id="module" onchange="chooseModule(this.value)"><option value="4">Module 4 · Loans and debt</option><option value="3">Module 3 · Savings, investments and insurance</option></select></div><nav id="tabs"></nav><section id="panel" aria-live="polite"></section></main>
 <script>
 const englishQuestions=[
   [
@@ -312,14 +313,311 @@ const hindiQuestions = [
 ].map(([question, choices, explanation], index) =>
   [question, choices, englishQuestions[index][2], explanation]
 );
+const module3English = [
+  [
+    "What earns interest on interest?",
+    [
+      "Compound interest",
+      "Simple interest",
+      "Both",
+      "Neither"
+    ],
+    0,
+    "Compound interest adds interest to the balance."
+  ],
+  [
+    "At 8% a year, about how long to double?",
+    [
+      "6 years",
+      "12 years",
+      "9 years",
+      "72 years"
+    ],
+    2,
+    "72 ÷ 8 gives about 9 years."
+  ],
+  [
+    "How much does DICGC cover?",
+    [
+      "₹1,00,000",
+      "₹5,00,000 per depositor per bank",
+      "₹10,00,000",
+      "Any amount"
+    ],
+    1,
+    "The limit includes principal and interest."
+  ],
+  [
+    "How long until PPF matures?",
+    [
+      "3 years",
+      "5 years",
+      "10 years",
+      "15 years"
+    ],
+    3,
+    "PPF matures after 15 years."
+  ],
+  [
+    "Where can you keep emergency money?",
+    [
+      "Shares",
+      "PPF",
+      "Savings account or short FD",
+      "Land"
+    ],
+    2,
+    "Choose a safe place with quick access."
+  ],
+  [
+    "What is a SIP?",
+    [
+      "A regular investment in a mutual fund",
+      "An insurance plan",
+      "A type of loan",
+      "A Post Office scheme"
+    ],
+    0,
+    "A SIP lets you invest a set amount regularly."
+  ],
+  [
+    "Who regulates insurance companies?",
+    [
+      "RBI",
+      "SEBI",
+      "PFRDA",
+      "IRDAI"
+    ],
+    3,
+    "IRDAI regulates insurers."
+  ],
+  [
+    "An app guarantees 5% a month. Now what?",
+    [
+      "Invest quickly",
+      "Check the regulator and stay away",
+      "Try a small amount",
+      "Borrow to invest"
+    ],
+    1,
+    "A guaranteed high return is a warning sign."
+  ],
+  [
+    "You pay 20% of an eligible ₹1,00,000 claim. How much?",
+    [
+      "₹2,000",
+      "₹80,000",
+      "₹20,000",
+      "Nothing"
+    ],
+    2,
+    "20% of ₹1,00,000 is ₹20,000."
+  ],
+  [
+    "Which generally carries the highest risk?",
+    [
+      "Post Office Time Deposit",
+      "PPF",
+      "Savings account",
+      "Direct shares"
+    ],
+    3,
+    "Share prices can fall sharply."
+  ],
+  [
+    "What does it mean to spread your risk?",
+    [
+      "Use different products",
+      "Put it all in one product",
+      "Keep only FDs",
+      "Trade every day"
+    ],
+    0,
+    "One loss is less likely to hit all your savings."
+  ],
+  [
+    "What does the free-look period let you do?",
+    [
+      "Skip premiums",
+      "Review and return a new policy within 30 days",
+      "Claim from day one",
+      "Change insurers each year"
+    ],
+    1,
+    "Review the policy and follow the cancellation terms."
+  ]
+];
+const module3Hindi = [
+  [
+    "किस तरह के ब्याज में ब्याज पर भी ब्याज मिलता है?",
+    [
+      "चक्रवृद्धि ब्याज",
+      "साधारण ब्याज",
+      "दोनों",
+      "कोई नहीं"
+    ],
+    0,
+    "चक्रवृद्धि ब्याज में मिला ब्याज रकम में जुड़ता है और उस पर भी ब्याज मिलता है।"
+  ],
+  [
+    "सालाना 8% की दर पर पैसा लगभग कितने साल में दोगुना होगा?",
+    [
+      "6 साल",
+      "12 साल",
+      "9 साल",
+      "72 साल"
+    ],
+    2,
+    "72 को 8 से भाग दें। लगभग 9 साल।"
+  ],
+  [
+    "DICGC बैंक जमा पर कितनी सुरक्षा देता है?",
+    [
+      "₹1,00,000",
+      "हर जमाकर्ता के लिए हर बैंक में ₹5,00,000 तक",
+      "₹10,00,000",
+      "कोई भी रकम"
+    ],
+    1,
+    "इस सीमा में जमा रकम और ब्याज दोनों शामिल हैं।"
+  ],
+  [
+    "PPF खाता कितने साल में पूरा होता है?",
+    [
+      "3 साल",
+      "5 साल",
+      "10 साल",
+      "15 साल"
+    ],
+    3,
+    "PPF की अवधि 15 साल है।"
+  ],
+  [
+    "आपातकाल के लिए पैसा कहाँ रख सकते हैं?",
+    [
+      "शेयर",
+      "PPF",
+      "बचत खाता या छोटी अवधि की FD",
+      "ज़मीन"
+    ],
+    2,
+    "ऐसी सुरक्षित जगह चुनें जहाँ से पैसा जल्दी मिल सके।"
+  ],
+  [
+    "SIP क्या है?",
+    [
+      "म्यूचुअल फंड में नियमित निवेश",
+      "बीमा योजना",
+      "एक तरह का लोन",
+      "डाकघर योजना"
+    ],
+    0,
+    "SIP में आप तय रकम नियमित रूप से निवेश करते हैं।"
+  ],
+  [
+    "बीमा कंपनियों की देखरेख कौन करता है?",
+    [
+      "RBI",
+      "SEBI",
+      "PFRDA",
+      "IRDAI"
+    ],
+    3,
+    "IRDAI बीमा कंपनियों की देखरेख करता है।"
+  ],
+  [
+    "ऐप हर महीने 5% पक्का मुनाफ़ा देने का वादा करता है। आप क्या करेंगे?",
+    [
+      "जल्दी निवेश करेंगे",
+      "नियामक से जाँचेंगे और दूर रहेंगे",
+      "थोड़ी रकम लगाएँगे",
+      "उधार लेकर निवेश करेंगे"
+    ],
+    1,
+    "पक्के ऊँचे मुनाफ़े का वादा खतरे का संकेत है।"
+  ],
+  [
+    "₹1,00,000 के मंज़ूर बीमा दावे का 20% आप देंगे। कितनी रकम देंगे?",
+    [
+      "₹2,000",
+      "₹80,000",
+      "₹20,000",
+      "कुछ नहीं"
+    ],
+    2,
+    "₹1,00,000 का 20% ₹20,000 है।"
+  ],
+  [
+    "आम तौर पर सबसे ज़्यादा जोखिम किसमें होता है?",
+    [
+      "डाकघर की सावधि जमा",
+      "PPF",
+      "बचत खाता",
+      "सीधे शेयर खरीदना"
+    ],
+    3,
+    "शेयर की कीमत तेज़ी से गिर सकती है।"
+  ],
+  [
+    "जोखिम बाँटने का क्या मतलब है?",
+    [
+      "अलग-अलग विकल्पों में पैसा लगाना",
+      "सारा पैसा एक जगह लगाना",
+      "सिर्फ़ FD रखना",
+      "रोज़ खरीद-बिक्री करना"
+    ],
+    0,
+    "एक जगह नुकसान होने पर पूरी बचत पर असर कम पड़ सकता है।"
+  ],
+  [
+    "बीमा की फ्री-लुक अवधि में आप क्या कर सकते हैं?",
+    [
+      "प्रीमियम छोड़ सकते हैं",
+      "30 दिन के अंदर नई पॉलिसी देखकर लौटा सकते हैं",
+      "पहले दिन से दावा कर सकते हैं",
+      "हर साल कंपनी बदल सकते हैं"
+    ],
+    1,
+    "पॉलिसी पढ़ें और उसे रद्द करने की शर्तें देखें।"
+  ]
+];
+const modules = {
+  '3': {en: module3English, hi: module3Hindi, enTitle: 'Savings, investments and insurance', hiTitle: 'बचत, निवेश और बीमा'},
+  '4': {en: englishQuestions, hi: hindiQuestions, enTitle: 'Loans and debt', hiTitle: 'लोन और कर्ज़'}
+};
+const progressByModule = {};
+let moduleId = '4';
+let language = 'en';
 let Q = englishQuestions;
+
+function chooseModule(nextId) {
+  if (!modules[nextId] || nextId === moduleId) return;
+  progressByModule[moduleId] = {pos, answers, mode};
+  moduleId = nextId;
+  const next = progressByModule[nextId] || {pos: 0, answers: Array(12).fill(-1), mode: 0};
+  ({pos, answers, mode} = next);
+  refreshLanguage();
+}
+
 function switchLanguage() {
-  const hindi = Q === englishQuestions;
-  Q = hindi ? hindiQuestions : englishQuestions;
-  document.documentElement.lang = hindi ? 'hi' : 'en';
-  document.title = hindi ? 'लोन और कर्ज़ की प्रश्नोत्तरी' : 'Loan quiz • Module 4';
-  document.querySelector('h1').textContent = hindi ? 'लोन और कर्ज़' : 'Loans and debt';
-  document.querySelector('small').textContent = hindi ? 'SPJIMR / मॉड्यूल 4' : 'SPJIMR / MODULE 4';
+  language = language === 'en' ? 'hi' : 'en';
+  refreshLanguage();
+}
+
+function refreshLanguage() {
+  const hindi = language === 'hi';
+  const titleKey = hindi ? 'hiTitle' : 'enTitle';
+  const moduleLabel = hindi ? 'मॉड्यूल' : 'Module';
+  const current = modules[moduleId];
+  Q = current[language];
+  document.documentElement.lang = language;
+  document.title = current[titleKey];
+  document.querySelector('h1').textContent = current[titleKey];
+  document.querySelector('small').textContent = 'SPJIMR / ' + moduleLabel + ' ' + moduleId;
+  document.getElementById('moduleLabel').textContent = hindi ? 'मॉड्यूल चुनें' : 'Choose a module';
+  for (const option of document.getElementById('module').options) {
+    option.textContent = moduleLabel + ' ' + option.value + ' · ' + modules[option.value][titleKey];
+  }
   const button = document.getElementById('language');
   button.lang = hindi ? 'en' : 'hi';
   button.textContent = hindi ? 'English' : 'हिन्दी';
@@ -333,8 +631,19 @@ function reset(){answers.fill(-1);pos=0;show(0)}
 function pick(j){if(answers[pos]===-1){answers[pos]=j;show(0)}}
 function jump(n){pos=n;show(0)}
 function show(m) {
-  if (Q === hindiQuestions) showHindi(m);
+  if (language === 'hi') showHindi(m);
   else showEnglish(m);
+  if (m === 1 && moduleId === '3') showSavingsGuide();
+}
+
+function showSavingsGuide() {
+  const hindi = language === 'hi';
+  const tips = hindi
+    ? ['आपातकाल की बचत ऐसी जगह रखें जहाँ से पैसा जल्दी मिल सके।', 'लंबे समय के लक्ष्य के लिए जोखिम और पैसे निकालने के नियम देखें।', 'बीमा लेने से पहले खर्च, शर्तें और अपना हिस्सा समझें।', 'पक्का ऊँचा मुनाफ़ा देने वाले वादों से बचें।']
+    : ['Keep emergency savings safe and easy to reach.', 'For long-term goals, check risk and withdrawal rules.', 'Before choosing insurance, check the cost, terms and what you would have to pay.', 'Watch out for promises of guaranteed high returns.'];
+  panel.innerHTML = '<h2>' + modules['3'][hindi ? 'hiTitle' : 'enTitle'] + '</h2><ul>' +
+    tips.map(tip => '<li>' + tip + '</li>').join('') + '</ul>' +
+    btn(hindi ? 'क्विज़ पर जाएँ' : 'Go to the quiz', 'show(0)', 'primary');
 }
 function showEnglish(m){mode=m;tabs.innerHTML=['Quiz','Study guide','Review answers'].map((x,i)=>btn(x,'show('+i+')',i===m?'active':'')).join('')+btn('Reset','if(confirm(\'Clear your score and start again?\'))reset()');
 let count=answers.filter(x=>x>=0).length;
